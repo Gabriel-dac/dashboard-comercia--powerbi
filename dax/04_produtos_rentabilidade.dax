@@ -1,0 +1,68 @@
+-- PRODUTOS: LIQUIDEZ COMERCIAL E RENTABILIDADE
+
+Margem Item % =
+DIVIDE(
+    SUM(fato_vendas[lucro]),
+    SUM(fato_vendas[receita])
+)
+
+Margem Referencia % =
+CALCULATE(
+    [Margem %],
+    ALLSELECTED(dim_produto)
+)
+
+Mediana Liquidez =
+MEDIANX(
+    FILTER(
+        ALLSELECTED(dim_produto),
+        CALCULATE([Nº Vendas]) > 0
+    ),
+    CALCULATE([Nº Vendas])
+)
+
+Classificacao Produto =
+VAR Frequencia = [Nº Vendas]
+VAR Margem = [Margem %]
+VAR LimiteVendas = [Mediana Liquidez]
+VAR LimiteMargem = [Margem Referencia %]
+RETURN
+IF(
+    NOT HASONEVALUE(dim_produto[id_produto]),
+    BLANK(),
+    SWITCH(
+        TRUE(),
+        Frequencia = 0, "Sem vendas",
+        Frequencia >= LimiteVendas
+            && Margem < LimiteMargem,
+            "ATENÇÃO",
+        Frequencia >= LimiteVendas
+            && Margem >= LimiteMargem,
+            "Estrela",
+        Frequencia < LimiteVendas
+            && Margem >= LimiteMargem,
+            "Nicho rentável",
+        "Cauda"
+    )
+)
+
+Produto em Atencao =
+IF(
+    [Classificacao Produto] = "ATENÇÃO",
+    1,
+    0
+)
+
+Oportunidade Teorica =
+VAR LimiteVendas = [Mediana Liquidez]
+VAR LimiteMargem = [Margem Referencia %]
+RETURN
+SUMX(
+    FILTER(
+        ALLSELECTED(dim_produto[id_produto]),
+        [Nº Vendas] >= LimiteVendas
+            && [Margem %] < LimiteMargem
+            && [Receita] > 0
+    ),
+    [Receita] * LimiteMargem - [Lucro]
+)

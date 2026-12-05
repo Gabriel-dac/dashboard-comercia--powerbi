@@ -1,0 +1,60 @@
+-- PERFORMANCE DOS VENDEDORES
+
+Participacao Vendedor % =
+DIVIDE(
+    [Receita],
+    CALCULATE(
+        [Receita],
+        ALLSELECTED(dim_vendedor[id_vendedor])
+    )
+)
+
+Ranking Lucro Vendedor =
+VAR LucroAtual = [Lucro]
+
+VAR TabelaVendedores =
+    CALCULATETABLE(
+        ADDCOLUMNS(
+            VALUES(dim_vendedor[id_vendedor]),
+            "@LucroIndividual",
+            CALCULATE([Lucro])
+        ),
+        REMOVEFILTERS(dim_vendedor)
+    )
+
+RETURN
+IF(
+    ISINSCOPE(dim_vendedor[vendedor]),
+    1 +
+    COUNTROWS(
+        FILTER(
+            TabelaVendedores,
+            [@LucroIndividual] > LucroAtual
+        )
+    )
+)
+
+Ranking Vendedor =
+VAR ReceitaAtual = [Receita]
+
+VAR TabelaVendedores =
+    CALCULATETABLE(
+        ADDCOLUMNS(
+            VALUES(dim_vendedor[id_vendedor]),
+            "@ReceitaIndividual",
+            CALCULATE([Receita])
+        ),
+        REMOVEFILTERS(dim_vendedor)
+    )
+
+RETURN
+IF(
+    ISINSCOPE(dim_vendedor[vendedor]),
+    1 +
+    COUNTROWS(
+        FILTER(
+            TabelaVendedores,
+            [@ReceitaIndividual] > ReceitaAtual
+        )
+    )
+)

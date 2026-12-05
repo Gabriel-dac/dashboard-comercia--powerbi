@@ -1,0 +1,34 @@
+-- INDICADORES FINANCEIROS
+
+Valor Parcelas =
+SUM(fato_recebimentos[valor_parcela])
+
+Valor Liquidado =
+CALCULATE(
+    [Valor Parcelas],
+    fato_recebimentos[situacao] = "LIQUIDADA"
+)
+
+Valor Em Aberto =
+CALCULATE(
+    [Valor Parcelas],
+    fato_recebimentos[situacao] = "EM_ABERTO"
+)
+
+Valor Atrasado =
+CALCULATE(
+    [Valor Parcelas],
+    fato_recebimentos[situacao] = "ATRASADA"
+)
+
+Valor Cancelado =
+CALCULATE(
+    [Valor Parcelas],
+    fato_recebimentos[situacao] = "CANCELADA"
+)
+
+% Cancelado =
+DIVIDE(
+    [Valor Cancelado],
+    [Valor Parcelas]
+)

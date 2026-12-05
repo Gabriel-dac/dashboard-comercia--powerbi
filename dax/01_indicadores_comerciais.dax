@@ -1,0 +1,34 @@
+-- INDICADORES COMERCIAIS
+-- Cada definicao abaixo corresponde a uma medida individual no Power BI.
+
+Receita =
+SUM(fato_vendas[receita])
+
+Custo =
+SUM(fato_vendas[custo])
+
+Lucro =
+[Receita] - [Custo]
+
+Margem % =
+DIVIDE(
+    [Lucro],
+    [Receita],
+    0
+)
+
+Nº Vendas =
+DISTINCTCOUNT(fato_vendas[id_nota_fiscal])
+
+Qtd Vendida =
+SUM(fato_vendas[quantidade])
+
+Clientes Ativos =
+DISTINCTCOUNT(fato_vendas[id_cliente])
+
+Ticket Médio =
+DIVIDE(
+    [Receita],
+    [Nº Vendas],
+    0
+)

@@ -1,0 +1,19 @@
+-- CLIENTES E GEOGRAFIA
+
+Clientes Cadastrados =
+DISTINCTCOUNT(dim_cliente[id_cliente])
+
+Penetracao % =
+DIVIDE(
+    [Clientes Ativos],
+    [Clientes Cadastrados]
+)
+
+Cadastros Sem Compra =
+[Clientes Cadastrados] - [Clientes Ativos]
+
+Receita por Cliente =
+DIVIDE(
+    [Receita],
+    [Clientes Ativos]
+)

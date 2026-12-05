@@ -1,0 +1,13 @@
+-- ANALISE TEMPORAL
+
+Receita Ano Anterior =
+CALCULATE(
+    [Receita],
+    SAMEPERIODLASTYEAR(dCalendario[Date])
+)
+
+Crescimento % =
+DIVIDE(
+    [Receita] - [Receita Ano Anterior],
+    [Receita Ano Anterior]
+)
