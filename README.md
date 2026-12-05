@@ -21,13 +21,13 @@ O projeto reúne modelagem de dados, criação de relacionamentos, elaboração 
 
 ### 1. Visão Geral
 
-![Visão Geral](Página-1.png)
+![Visão Geral](imagens/Página-1.png)
 
 Nesta página, consolidei os principais resultados da operação comercial: **receita, lucro estimado, margem, número de vendas, ticket médio e clientes ativos**. Também incluí um comparativo entre pessoas físicas e jurídicas, evolução mensal da receita, faturamento por categoria, distribuição por forma de pagamento e indicadores da situação das parcelas.
 
 ### 2. Produtos — Liquidez × Rentabilidade
 
-![Produtos — Liquidez × Rentabilidade](Página-2.png)
+![Produtos — Liquidez × Rentabilidade](imagens/Página-2.png)
 
 Desenvolvi uma análise que compara a **frequência de vendas dos produtos** com sua **margem de lucro**. Utilizei medidas DAX para estabelecer referências de frequência e margem e classificar produtos como **Estrela, ATENÇÃO, Nicho rentável e Cauda**. Adicionei ainda a medida **Oportunidade Teorica**, que estima um cenário de ganho potencial caso determinados produtos alcancem a margem de referência.
 
@@ -35,19 +35,19 @@ Desenvolvi uma análise que compara a **frequência de vendas dos produtos** com
 
 ### 3. Performance dos Vendedores
 
-![Performance dos Vendedores](Página-3.png)
+![Performance dos Vendedores](imagens/Página-3.png)
 
 Criei visualizações para comparar vendedores por **receita, lucro, margem, ticket médio e volume de vendas**. A página inclui gráficos de barras, uma tabela de indicadores e um gráfico de dispersão, permitindo examinar perfis de desempenho sob diferentes critérios.
 
 ### 4. Atuação Comercial por Geografia
 
-![Atuação Comercial por Geografia](Página-4.png)
+![Atuação Comercial por Geografia](imagens/Página-4.png)
 
 Organizei a análise geográfica com um **mapa**, gráficos de receita por estado e por cidade e uma tabela de clientes cadastrados e compradores. Calculei a **penetração percentual** da base de clientes e os **cadastros sem compra registrada**, com o objetivo de identificar concentrações comerciais e pontos que merecem investigação.
 
 ### 5. Detalhamento de Vendas
 
-![Detalhamento de Vendas](Página-5.png)
+![Detalhamento de Vendas](imagens/Página-5.png)
 
 Preparei uma página para consultar os **itens das notas fiscais**, com informações sobre data, cliente, vendedor, produto, categoria, quantidade e receita. As segmentações permitem filtrar os registros por vendedor, produto, categoria, estado, tipo de cliente e período.
 
